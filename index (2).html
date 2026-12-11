@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workshop Finder</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #f4f5f7;
+      color: #1f2328;
+      display: flex;
+      justify-content: center;
+      padding: 48px 16px;
+    }
+    .app { width: 100%; max-width: 520px; }
+    h1 { margin: 0 0 4px; font-size: 28px; }
+    .subtitle { margin: 0 0 24px; color: #656d76; }
+    #search {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 16px;
+      border: 1px solid #d0d7de;
+      border-radius: 10px;
+      outline: none;
+      margin-bottom: 16px;
+    }
+    #search:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+    ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    li {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .name { font-weight: 600; font-size: 18px; }
+    .desc { color: #656d76; font-size: 14px; margin-top: 2px; }
+    #empty { color: #656d76; text-align: center; padding: 16px; display: none; }
+    #count { color: #656d76; font-size: 14px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>Workshop Finder</h1>
+    <p class="subtitle">Type a workshop name to filter the list.</p>
+
+    <input id="search" type="text" placeholder="Search workshops..." autocomplete="off">
+    <div id="count"></div>
+    <ul id="list"></ul>
+    <p id="empty">No workshops found.</p>
+  </div>
+
+  <script>
+    // Workshop data (Python is the 4th workshop I added)
+    const workshops = [
+      { name: "Figma",  desc: "Design screens and prototypes" },
+      { name: "React",  desc: "Build interactive user interfaces" },
+      { name: "Git",    desc: "Version control and teamwork" },
+      { name: "Python", desc: "Programming basics for data and scripts" }
+    ];
+
+    const searchInput = document.getElementById("search");
+    const list = document.getElementById("list");
+    const empty = document.getElementById("empty");
+    const count = document.getElementById("count");
+
+    function render(query) {
+      const q = query.trim().toLowerCase();
+      // Case-insensitive filter by name
+      const filtered = workshops.filter(w => w.name.toLowerCase().includes(q));
+
+      list.innerHTML = "";
+      filtered.forEach(w => {
+        const li = document.createElement("li");
+        li.innerHTML = `<div class="name">${w.name}</div><div class="desc">${w.desc}</div>`;
+        list.appendChild(li);
+      });
+
+      count.textContent = `Showing ${filtered.length} of ${workshops.length}`;
+      empty.style.display = filtered.length === 0 ? "block" : "none";
+    }
+
+    // "input" fires on every keystroke, so the list updates while typing (no Enter needed)
+    searchInput.addEventListener("input", () => render(searchInput.value));
+
+    render(""); // show all workshops on page load
+  </script>
+</body>
+</html>
